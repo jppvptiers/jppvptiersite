@@ -1982,6 +1982,17 @@ button[aria-pressed="true"] {
         }
       }
 
+      const KIT_EMOJIS = {
+        Sword: "⚔️", Axe: "🪓", Pot: "🧪", NethOP: "🔥", SMP: "🌍",
+        UHC: "🏹", Crystal: "💎", Mace: "🔨", Cart: "🛒", Spear: "🔱",
+        DiaSMP: "💠", Bow: "🏹", Creeper: "💥", Drain: "🌀", TheBridge: "🌉",
+        BuildUHC: "🧱", BedFight: "🛏️", Sumo: "🤼"
+      };
+
+      function kitLabel(kit) {
+        return (KIT_EMOJIS[kit] || "🎮") + " " + kit;
+      }
+
       function createTab(kit, label, count) {
         const button = make("button", "kit-tab");
         button.type = "button";
@@ -1991,7 +2002,7 @@ button[aria-pressed="true"] {
         button.setAttribute("aria-controls", "rankingPanel");
         button.setAttribute("aria-selected", String(state.activeKit === kit));
         button.tabIndex = state.activeKit === kit ? 0 : -1;
-        button.append(make("span", "", label));
+        button.append(make("span", "", kit === "ALL" ? label : kitLabel(kit)));
         const countNode = make("span", "", count);
         countNode.dataset.count = "true";
         button.append(countNode);
@@ -2069,7 +2080,7 @@ button[aria-pressed="true"] {
         dom.regionFilter.value = state.region;
         dom.tierFilter.value = state.tier;
         dom.currentRankingName.replaceChildren();
-        const title = state.activeKit === "ALL" ? "OVERALL" : state.activeKit;
+        const title = state.activeKit === "ALL" ? "OVERALL" : kitLabel(state.activeKit);
         dom.currentRankingName.append(document.createTextNode(title + " "));
         dom.currentRankingName.append(make("span", "", state.activeKit === "ALL" ? "総合ランキング" : "kit別ランキング"));
         dom.rankingPanel.setAttribute("aria-label", title + " ランキング一覧");
@@ -2094,7 +2105,7 @@ button[aria-pressed="true"] {
             dom.emptyTitle.textContent = "プレイヤーデータは0件です";
             dom.emptyDescription.textContent = "players.jsonのplayersが空のため、表示できるランキングはまだありません。";
           } else if (data && state.activeKit !== "ALL" && totalInRanking === 0) {
-            dom.emptyTitle.textContent = state.activeKit + " の記録はありません";
+            dom.emptyTitle.textContent = kitLabel(state.activeKit) + " の記録はありません";
             dom.emptyDescription.textContent = "このkitのティアを獲得したプレイヤーはまだ登録されていません。";
             dom.emptyAction.hidden = false;
             dom.emptyAction.textContent = "総合ランキングへ";
@@ -2182,7 +2193,7 @@ button[aria-pressed="true"] {
           count.append(make("strong", "", "0"), document.createTextNode("PLAYERS"));
           const tierWrap = make("span", "kit-card-tier");
           bottom.append(count, tierWrap);
-          card.append(top, make("span", "kit-card-title", kit), bottom);
+          card.append(top, make("span", "kit-card-title", kitLabel(kit)), bottom);
           card.addEventListener("click", () => {
             selectKit(kit, false);
             byId("ranking").scrollIntoView({ behavior: reducedMotion.matches ? "auto" : "smooth", block: "start" });
@@ -2323,7 +2334,7 @@ button[aria-pressed="true"] {
           const entry = player.entries[kit];
           const card = make("article", "player-kit" + (entry.tier ? " ranked" : ""));
           const top = make("div", "player-kit-top");
-          top.append(make("span", "player-kit-name", kit), make("span", "player-kit-points", "+" + formatPoints(entry.points) + " pts"));
+          top.append(make("span", "player-kit-name", kitLabel(kit)), make("span", "player-kit-points", "+" + formatPoints(entry.points) + " pts"));
           const bottom = make("div", "player-kit-bottom");
           if (entry.tier) {
             bottom.append(createTierBadge(entry.tier, entry.retired), make("span", "player-kit-rank", "KIT RANK #" + entry.rank));
