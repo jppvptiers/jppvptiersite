@@ -1,1 +1,44 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="576" height="288" viewBox="0 0 576 288"><image width="576" height="288" href="data:image/jpeg;base64,PASTE_BASE64"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="288" height="144" viewBox="0 0 288 144">
+<defs>
+<linearGradient id="c" x2="1" y2="1"><stop stop-color="#8ff7ff"/><stop offset="1" stop-color="#1687e8"/></linearGradient>
+<linearGradient id="p" x2="1" y2="1"><stop stop-color="#f5a1ff"/><stop offset="1" stop-color="#7624d8"/></linearGradient>
+<linearGradient id="g" x2="1" y2="1"><stop stop-color="#fff08a"/><stop offset="1" stop-color="#d58a12"/></linearGradient>
+</defs>
+<g stroke="#101511" stroke-width="2" stroke-linejoin="round">
+<!-- cart -->
+<g transform="translate(8 8)"><path fill="#8b9298" d="M3 22h31l-4 13H8z"/><path fill="#d8e0e3" d="M8 17h21l5 6H3z"/><rect x="10" y="5" width="17" height="13" fill="#ed4c32"/><path fill="#fff" d="M10 10h17v4H10z"/><circle cx="11" cy="37" r="3" fill="#222"/><circle cx="28" cy="37" r="3" fill="#222"/></g>
+<!-- diamond sword -->
+<g transform="translate(56 5)"><path fill="#98643b" d="M10 31l5-5 8 8-5 5z"/><path fill="url(#c)" d="M14 24L31 3l7 7-20 18z"/><path fill="#b9ffff" d="M31 3l7 7-5 2z"/></g>
+<!-- netherite sword -->
+<g transform="translate(104 5)"><path fill="#76513e" d="M10 31l5-5 8 8-5 5z"/><path fill="#77717f" d="M14 24L31 3l7 7-20 18z"/><path fill="#bcb5c7" d="M31 3l7 7-5 2z"/></g>
+<!-- drain potion -->
+<g transform="translate(152 5)"><path fill="#d9c9ff" d="M17 4h12v6l5 6v19H9V16l8-6z"/><path fill="url(#p)" d="M11 21h22v12H11z"/><rect x="16" y="2" width="14" height="5" fill="#c8a9ff"/></g>
+<!-- crystal -->
+<g transform="translate(200 4)"><path fill="#171521" d="M7 33h34v7H7z"/><path fill="url(#p)" d="M24 2L43 17 24 34 5 17z"/><path fill="none" stroke="#f4caff" d="M24 2v32M5 17h38M24 2L5 17l19 17 19-17z"/></g>
+<!-- bedrock block -->
+<g transform="translate(248 7)"><path fill="#6c7378" d="M4 14L21 4l22 10-22 11z"/><path fill="#343b40" d="M4 14l17 11v16L4 30z"/><path fill="#242a2e" d="M21 25l22-11v16L21 41z"/></g>
+<!-- apple -->
+<g transform="translate(8 56)"><path fill="url(#g)" d="M23 10c-8-8-18 0-15 12 2 10 10 17 15 13 5 4 13-3 15-13 3-12-7-20-15-12z"/><path fill="#6ecb69" d="M23 10c0-7 5-10 10-8-1 5-4 8-10 8z"/></g>
+<!-- potion -->
+<g transform="translate(56 56)"><path fill="#e2f4ff" d="M17 5h13v6l6 7v18H10V18l7-7z"/><path fill="#a93de6" d="M12 23h22v11H12z"/><rect x="16" y="2" width="15" height="5" fill="#d7e5f2"/></g>
+<!-- crossed swords -->
+<g transform="translate(104 56)"><path fill="none" stroke="#9b6b45" stroke-width="5" d="M10 34L34 10M34 34L10 10"/><path fill="#70dfff" d="M7 7l8 1 20 20-4 4z"/><path fill="#b47cff" d="M41 7l-8 1-20 20 4 4z"/></g>
+<!-- bow -->
+<g transform="translate(152 56)"><path fill="none" stroke="#b87939" stroke-width="5" d="M31 4Q4 22 31 40"/><path fill="none" stroke="#f5e3bd" stroke-width="1.5" d="M31 4L31 40"/><path fill="#c5d5e2" d="M11 22h29l-6-4v8l6-4z"/></g>
+<!-- totem -->
+<g transform="translate(200 56)"><rect x="13" y="5" width="22" height="33" rx="4" fill="#b68b45"/><path fill="#4bd5a2" d="M17 12h5v5h-5zM26 12h5v5h-5z"/><path fill="#47351f" d="M18 23h13v5H18z"/><path fill="#e9c47c" d="M8 15h5v13H8zM35 15h5v13h-5z"/></g>
+<!-- trophy -->
+<g transform="translate(248 56)"><path fill="url(#g)" d="M13 6h22v15q-2 10-11 10T13 21z"/><path fill="none" stroke="#e4b83b" stroke-width="5" d="M13 11H5v8q2 7 10 5M35 11h8v8q-2 7-10 5"/><path fill="#b67a25" d="M20 30h8v7h-8zM13 37h22v5H13z"/></g>
+<!-- soup -->
+<g transform="translate(8 104)"><path fill="#8d5a32" d="M4 16h38q-2 19-19 19T4 16z"/><path fill="#d89a43" d="M7 16q16-11 32 0z"/><path fill="none" stroke="#eee" d="M15 10q-5-5 0-9M26 10q-5-5 0-9"/></g>
+<!-- blue potion -->
+<g transform="translate(56 104)"><path fill="#dff7ff" d="M17 5h13v6l6 7v18H10V18l7-7z"/><path fill="#288bff" d="M12 23h22v11H12z"/><rect x="16" y="2" width="15" height="5" fill="#d7e5f2"/></g>
+<!-- knockback -->
+<g transform="translate(104 104)"><path fill="#8e65e8" d="M7 31L32 5l8 8-26 25z"/><path fill="#d8c7ff" d="M32 5l8 8 3-11z"/><path fill="#a67c4b" d="M10 29l7 7-5 5-7-7z"/></g>
+<!-- axe -->
+<g transform="translate(152 104)"><path stroke="#93633c" stroke-width="6" d="M13 39L33 8"/><path fill="#b9c6d0" d="M26 7q13-7 17 4l-9 13-10-6z"/></g>
+<!-- bed -->
+<g transform="translate(200 104)"><rect x="5" y="18" width="38" height="17" rx="2" fill="#b36a38"/><rect x="7" y="10" width="34" height="15" rx="2" fill="#d52f3b"/><rect x="7" y="8" width="12" height="8" fill="#f5f0e7"/></g>
+<!-- bridge -->
+<g transform="translate(248 104)"><path fill="#ad333e" d="M2 22h44v13H2z"/><path fill="#286cbb" d="M2 35h44v8H2z"/><path fill="#8a8f93" d="M17 8h14v14H17z"/></g>
+</g></svg>
