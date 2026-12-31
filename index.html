@@ -2031,6 +2031,13 @@ button[aria-pressed="true"] {
       function createKitIcon(kit) {
         const icon = make("span", "kit-icon");
         icon.setAttribute("aria-hidden", "true");
+        if (kit === "Drain") {
+          icon.classList.add("drain-kit-icon");
+          icon.style.backgroundImage = 'url("assets/kits/drain-icon.svg")';
+          icon.style.backgroundSize = "cover";
+          icon.style.backgroundPosition = "center";
+          return icon;
+        }
         const position = KIT_ICON_POSITIONS[kit] || [2,1];
         icon.style.backgroundPosition = (position[0] * 20) + "% " + (position[1] * 50) + "%";
         return icon;
