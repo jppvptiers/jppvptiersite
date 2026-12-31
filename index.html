@@ -670,7 +670,11 @@
       cursor: pointer;
       transition: color .2s, background .2s, border-color .2s;
     }
-    .kit-tab span { color: var(--dim); font-size: 8px; font-variant-numeric: tabular-nums; }
+    .kit-tab > span:not(.kit-icon) { color: var(--dim); font-size: 8px; font-variant-numeric: tabular-nums; }
+    .kit-icon { display:inline-block; flex:0 0 auto; width:24px; height:24px; border-radius:5px; background-image:url("assets/kits/kit-sprite.svg"); background-repeat:no-repeat; background-size:600% 300%; image-rendering:pixelated; filter:drop-shadow(0 0 5px rgba(125,231,223,.14)); }
+    .kit-tab .kit-icon { width:27px; height:27px; }
+    .mini-kit { display:inline-flex; align-items:center; gap:3px; max-width:76px; overflow:hidden; text-overflow:ellipsis; color:var(--dim); font-family:Arial,sans-serif; font-size:8px; white-space:nowrap; }
+    .mini-kit .kit-icon { width:16px; height:16px; border-radius:3px; filter:none; }
     .kit-tab:hover { color: var(--text); background: rgba(255,255,255,.035); }
     .kit-tab[aria-selected="true"] { border-color: rgba(201,250,103,.22); background: var(--acid-dark); color: var(--acid); }
     .kit-tab[aria-selected="true"] span { color: #9ebd5d; }
@@ -2019,6 +2023,21 @@ button[aria-pressed="true"] {
         return (KIT_EMOJIS[kit] || "🎮") + " " + kit;
       }
 
+      const KIT_ICON_POSITIONS = {
+        Cart:[0,0], DiaSMP:[1,0], Diasmp:[1,0], SMP:[2,0], Drain:[3,0], Crystal:[4,0],
+        Bedrock:[5,0], Gapple:[0,1], NethOP:[1,1], Nethop:[1,1], Pot:[1,1], NoDebuff:[1,1],
+        Combo:[2,1], Sword:[2,1], Bow:[3,1], Archer:[3,1], UHC:[4,1], BuildUHC:[4,1],
+        Tournament:[5,1], Sumo:[5,1], Soup:[0,2], Potion:[1,2], Knock:[2,2], Mace:[2,2],
+        Axe:[3,2], BedFight:[4,2], Bedfight:[4,2], TheBridge:[5,2], Spear:[3,2], Creeper:[5,0]
+      };
+      function createKitIcon(kit) {
+        const icon = make("span", "kit-icon");
+        icon.setAttribute("aria-hidden", "true");
+        const position = KIT_ICON_POSITIONS[kit] || [2,1];
+        icon.style.backgroundPosition = (position[0] * 20) + "% " + (position[1] * 50) + "%";
+        return icon;
+      }
+
       function createTab(kit, label, count) {
         const button = make("button", "kit-tab");
         button.type = "button";
@@ -2028,8 +2047,9 @@ button[aria-pressed="true"] {
         button.setAttribute("aria-controls", "rankingPanel");
         button.setAttribute("aria-selected", String(state.activeKit === kit));
         button.tabIndex = state.activeKit === kit ? 0 : -1;
-        button.append(make("span", "", kit === "ALL" ? label : kitLabel(kit)));
-        const countNode = make("span", "", count);
+        if (kit === "ALL") button.append(make("span", "", label));
+        else button.append(createKitIcon(kit), make("strong", "kit-tab-label", kit));
+        const countNode = make("span", "kit-count", count);
         countNode.dataset.count = "true";
         button.append(countNode);
         button.addEventListener("click", () => selectKit(kit, true));
@@ -2178,7 +2198,9 @@ button[aria-pressed="true"] {
           const best = state.data.kits.map(kit => ({ kit, ...player.entries[kit] })).filter(entry => entry.tier).sort((a, b) => b.points - a.points || a.kit.localeCompare(b.kit)).slice(0, 4);
           best.forEach(entry => {
             const mini = make("span", "mini-tier");
-            mini.append(make("span", "mini-kit", entry.kit), createTierBadge(entry.tier, entry.retired));
+            const miniLabel = make("span", "mini-kit");
+            miniLabel.append(createKitIcon(entry.kit), document.createTextNode(entry.kit));
+            mini.append(miniLabel, createTierBadge(entry.tier, entry.retired));
             tierCell.append(mini);
           });
           if (player.rankedCount > best.length) tierCell.append(make("span", "tier-more", "+" + (player.rankedCount - best.length)));
