@@ -1,0 +1,42 @@
+name: Sync Minecraft names from NameMC
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: namemc-name-sync
+  cancel-in-progress: true
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install NameMC lookup library
+        run: npm install --no-save namemc
+      - name: Resolve current usernames
+        run: node scripts/sync-names.cjs
+      - name: Commit updated name map
+        run: |
+          if [[ -n "$(git status --porcelain name-identities.json name-aliases.json)" ]]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add name-identities.json name-aliases.json
+            git commit -m "chore: sync Minecraft usernames from NameMC"
+            git push
+          else
+            echo "No Minecraft username changes."
+          fi
