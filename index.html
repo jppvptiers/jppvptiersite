@@ -1715,6 +1715,7 @@ button[aria-pressed="true"] {
           const numeric = Number(value);
           if (typeof tier === "string" && tier && Number.isFinite(numeric)) points[tier] = numeric;
         });
+        const aliases = json.nameAliases && typeof json.nameAliases === "object" ? json.nameAliases : {};
         const players = json.players.filter(raw => raw && typeof raw.name === "string" && raw.name.trim()).map((raw, index) => {
           const region = typeof raw.region === "string" && REGIONS.has(raw.region) ? raw.region : "";
           const rawTiers = raw.tiers && typeof raw.tiers === "object" && !Array.isArray(raw.tiers) ? raw.tiers : {};
@@ -1737,7 +1738,7 @@ button[aria-pressed="true"] {
           });
           return {
             id: index + ":" + raw.name,
-            name: raw.name.trim(),
+            name: aliases[raw.name] || aliases[raw.name.trim().toLowerCase()] || raw.name.trim(),
             region,
             entries,
             total: Math.round(total * 100) / 100,
@@ -1817,11 +1818,17 @@ button[aria-pressed="true"] {
         const controller = new AbortController();
         const timeout = setTimeout(() => controller.abort(), FETCH_TIMEOUT);
         try {
-          const url = new URL("https://raw.githubusercontent.com/iwama1411-prog/japanpvptierssite/main/players.json");
+          const url = new URL("https://raw.githubusercontent.com/jppvptiers/jppvptiersite/main/players.json");
           url.searchParams.set("t", Date.now().toString());
           const response = await fetch(url.toString(), { cache: "no-store", signal: controller.signal, headers: { "Accept": "application/json" } });
           if (!response.ok) throw new Error("HTTP " + response.status);
           const json = await response.json();
+          try {
+            const aliasUrl = new URL("https://raw.githubusercontent.com/jppvptiers/jppvptiersite/main/name-aliases.json");
+            aliasUrl.searchParams.set("t", Date.now().toString());
+            const aliasResponse = await fetch(aliasUrl.toString(), { cache: "no-store", signal: controller.signal, headers: { "Accept": "application/json" } });
+            if (aliasResponse.ok) json.nameAliases = await aliasResponse.json();
+          } catch (_) { /* 名前同期データがなくてもランキングは表示する */ }
           applyData(json, manual);
           try { localStorage.setItem("tier-grid-data-v1", JSON.stringify(json)); } catch (_) {}
           if (manual) showToast("最新のランキングデータへ更新しました");
