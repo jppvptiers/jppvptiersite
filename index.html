@@ -852,6 +852,8 @@
     .kit-card-icon{width:68px;height:68px;display:block;object-fit:cover;margin:10px auto 0;border:1px solid var(--line);border-radius:12px;background:var(--bg-deep);box-shadow:0 8px 24px rgba(0,0,0,.24);transition:transform .25s,border-color .25s,filter .25s}
     .kit-card:hover .kit-card-icon{transform:translateY(-3px) scale(1.04);border-color:rgba(201,250,103,.45);filter:brightness(1.12)}
     .kit-card-title{margin-top:12px;text-align:left}
+    .kit-card-description{display:block;margin-top:10px;color:var(--muted);font-size:10px;line-height:1.8;letter-spacing:.01em}
+    .kit-card{min-height:270px}
     .kit-card-top { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .kit-card-index { color: var(--dim); font-family: Arial, sans-serif; font-size: 8px; }
     .kit-card-arrow { color: var(--dim); font-size: 14px; transition: transform .2s, color .2s; }
@@ -1992,6 +1994,27 @@ button[aria-pressed="true"] {
         BuildUHC: "🧱", BedFight: "🛏️", Sumo: "🤼"
       };
 
+      const KIT_DESCRIPTIONS = {
+  "Sword": "盾や爆発物を使わず、剣のコンボ・クリティカル・Wタップなどの移動テクニックの精度を競う基本キット。",
+  "Axe": "盾と斧・剣を使い分け、斧で相手の盾を無効化してから大ダメージを狙う駆け引き重視のキット。",
+  "Spear": "槍の突進（Lunge）や長いリーチ、武器切り替え（アトリビュートスワップ）を活かして戦うキット。",
+  "Sumo": "狭い足場で素手やノックバック武器を使い、相手を場外へ突き落とすシンプルなモード。",
+  "Pot": "スプラッシュ即時回復ポーションを投げ合い、体力管理と剣のコンボを高速で続ける持久戦キット。",
+  "NethOP": "エンチャントされたネザライト防具と強力な武器・バフ効果で、高耐久同士の削り合いを行う重量級キット。",
+  "SMP": "エンダーパール・蜘蛛の巣・バケツ・金リンゴなどを使い、爆発物を制限した実際のSMP環境を想定するキット。",
+  "DiaSMP": "SMPの装備をダイヤモンド装備に統一。ネザライトよりダメージが通りやすく、試合展開が速いルール。",
+  "UHC": "自然回復がオフ。限られた金リンゴや溶岩バケツ、ブロックをやりくりして相手の体力を削り切るサバイバル形式。",
+  "BuildUHC": "UHC装備に大量のブロックを追加。建築で高さを取ったり、相手の進路を塞いだりして戦うモード。",
+  "Crystal": "エンドクリスタルやリスポーンアンカーの爆風、不死のトーテムの高速切り替えを駆使するハイスピード戦闘。",
+  "Mace": "メイスとウィンドチャージ（またはエリトラ）を組み合わせ、高所からの落下スマッシュで大ダメージを狙うキット。",
+  "Cart": "レールとTNT付きトロッコを素早く設置・起爆し、トロッコの爆発ダメージで相手を倒すトリッキーなキット。",
+  "Creeper": "クリーパーのスポーンエッグなどを使い、爆発のタイミングと位置をコントロールして戦う特殊キット。",
+  "Bow": "弓矢のエイムと偏差撃ち、遮蔽物の使い方を競う遠距離戦メインのキット。",
+  "Drain": "与えたダメージに応じて体力を回復する吸血効果や、装備の耐久・リソースを削り切る形式のモード。",
+  "TheBridge": "細い橋を渡って相手陣地のゴールへ飛び込み、先に規定点数を獲得することを競う攻防戦モード。",
+  "BedFight": "自分のベッドをブロックで守り、相手のベッドを破壊してから倒す1対1向けのミニゲーム形式。"
+};
+
       function kitLabel(kit) {
         return (KIT_EMOJIS[kit] || "🎮") + " " + kit;
       }
@@ -2201,7 +2224,9 @@ button[aria-pressed="true"] {
           count.append(make("strong", "", "0"), document.createTextNode("PLAYERS"));
           const tierWrap = make("span", "kit-card-tier");
           bottom.append(count, tierWrap);
-          card.append(top, icon, make("span", "kit-card-title", kitLabel(kit)), bottom);
+          const title = make("span", "kit-card-title", kitLabel(kit));
+          const description = make("span", "kit-card-description", KIT_DESCRIPTIONS[kit] || "");
+          card.append(top, icon, title, description, bottom);
           card.addEventListener("click", () => {
             selectKit(kit, false);
             byId("ranking").scrollIntoView({ behavior: reducedMotion.matches ? "auto" : "smooth", block: "start" });
