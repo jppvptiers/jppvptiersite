@@ -849,6 +849,9 @@
     }
     .kit-index.is-visible .kit-card { opacity: 1; transform: translate(0,0) rotate(0) scale(1); }
     .kit-card:hover { border-color: rgba(201,250,103,.38); background: #151b14; transform: translateY(-5px) !important; transition-delay: 0ms; }
+    .kit-card-icon{width:68px;height:68px;display:block;object-fit:cover;margin:10px auto 0;border:1px solid var(--line);border-radius:12px;background:var(--bg-deep);box-shadow:0 8px 24px rgba(0,0,0,.24);transition:transform .25s,border-color .25s,filter .25s}
+    .kit-card:hover .kit-card-icon{transform:translateY(-3px) scale(1.04);border-color:rgba(201,250,103,.45);filter:brightness(1.12)}
+    .kit-card-title{margin-top:12px;text-align:left}
     .kit-card-top { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .kit-card-index { color: var(--dim); font-family: Arial, sans-serif; font-size: 8px; }
     .kit-card-arrow { color: var(--dim); font-size: 14px; transition: transform .2s, color .2s; }
@@ -2188,12 +2191,17 @@ button[aria-pressed="true"] {
           card.setAttribute("aria-label", kit + "のランキングを見る");
           const top = make("span", "kit-card-top");
           top.append(make("span", "kit-card-index", String(index + 1).padStart(2, "0")), make("span", "kit-card-arrow", "↗"));
+          const icon = make("img", "kit-card-icon");
+          icon.src = "assets/kits/" + kit.toLowerCase() + ".svg";
+          icon.alt = kit + " KIT icon";
+          icon.loading = "lazy";
+          icon.decoding = "async";
           const bottom = make("span", "kit-card-bottom");
           const count = make("small");
           count.append(make("strong", "", "0"), document.createTextNode("PLAYERS"));
           const tierWrap = make("span", "kit-card-tier");
           bottom.append(count, tierWrap);
-          card.append(top, make("span", "kit-card-title", kitLabel(kit)), bottom);
+          card.append(top, icon, make("span", "kit-card-title", kitLabel(kit)), bottom);
           card.addEventListener("click", () => {
             selectKit(kit, false);
             byId("ranking").scrollIntoView({ behavior: reducedMotion.matches ? "auto" : "smooth", block: "start" });
